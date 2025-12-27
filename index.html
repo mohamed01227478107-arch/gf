@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KSIU Exam Schedule - MGT121</title>
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --accent-gold: #FFD700;
+            --accent-red: #e74c3c;
+            --accent-green: #2ecc71;
+            --bg-gradient: linear-gradient(45deg, #ffffff, #fff5cc, #FFD700, #ffffff);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* Critical Requirement: Clear, bold text */
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        body {
+            background-size: 400% 400%;
+            animation: gradientAnim 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes gradientAnim {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+        }
+
+        .author {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Course Info */
+        .course-info {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .course-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .course-details {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .countdown-box {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+        }
+
+        /* Stats */
+        .stats {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        /* Search */
+        .search-container {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.3s;
+            font-weight: 600;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-gold);
+        }
+
+        /* Hall Conversions */
+        .hall-conversions {
+            background: #fdfdfd;
+            border: 1px dashed #aaa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .hall-conversions span {
+            margin: 0 10px;
+            display: inline-block;
+        }
+
+        /* Results Grid */
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            display: none; /* Hidden by default */
+        }
+
+        .info-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent-gold);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 80px;
+        }
+
+        .info-box h3 {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .info-box p {
+            font-size: 1.1rem;
+            color: #000;
+            word-break: break-word;
+        }
+
+        .name-box {
+            grid-column: 1 / -1;
+            border-left-color: #333;
+        }
+        
+        .name-box p {
+            font-size: 1.3rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1rem;
+            color: #444;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .logo { font-size: 1.6rem; }
+            .course-title { font-size: 1.2rem; }
+            .countdown-box { font-size: 1.1rem; width: 100%; }
+            .result-grid { grid-template-columns: repeat(2, 1fr); }
+            .name-box { grid-column: 1 / -1; }
+            .hall-conversions span { display: block; margin: 5px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">KSIU</div>
+            <div class="author">By Mohamed Salah</div>
+        </header>
+
+        <section class="course-info">
+            <div class="course-title">Principles of Management - (Online)</div>
+            <div class="course-details">
+                MGT121 - 2025-12-31 - الأربعاء
+            </div>
+            <div id="countdown" class="countdown-box">
+                جاري حساب الوقت...
+            </div>
+        </section>
+
+        <div class="stats">
+            إجمالي الطلاب: <span id="totalStats">0</span>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="ID & NAME" autocomplete="off">
+        </div>
+
+        <div class="hall-conversions">
+            تحويلات القاعات: 
+            <span>A → L3</span>
+            <span>B → L4</span>
+            <span>C → L2</span>
+            <span>D → L1A</span>
+            <span>E → L1B</span>
+        </div>
+
+        <div id="resultContainer" class="result-grid">
+            <div class="info-box name-box">
+                <h3>الاسم</h3>
+                <p id="resName">-</p>
+            </div>
+            <div class="info-box">
+                <h3>ID</h3>
+                <p id="resId">-</p>
+            </div>
+            <div class="info-box">
+                <h3>رقم الجلوس</h3>
+                <p id="resSit">-</p>
+            </div>
+            <div class="info-box">
+                <h3>القاعة</h3>
+                <p id="resHall">-</p>
+            </div>
+            <div class="info-box">
+                <h3>البداية</h3>
+                <p id="resStart">-</p>
+            </div>
+            <div class="info-box">
+                <h3>النهاية</h3>
+                <p id="resEnd">-</p>
+            </div>
+            <div class="info-box">
+                <h3>المدة</h3>
+                <p id="resDuration">-</p>
+            </div>
+        </div>
+
+        <footer>
+            Final Exams - Nursing Level 2
+        </footer>
+    </div>
+
+    <script>
+        // --- Data Extraction ---
+        const studentsData = [
+            // L1a (70 students)
+            { id: "221101323", sitNr: "1", name: "Mahmoud Eid Masoud Abdel Razzaq Muhammad", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "221101327", sitNr: "2", name: "Mostafa Hemdan Elmaghawry Shehata", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "221101331", sitNr: "3", name: "Nada Amr Al-Marai Daoud", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "221101339", sitNr: "4", name: "Shimaa Mohamed Gomaa Mamoun", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222100907", sitNr: "5", name: "Hasnaa Hasan Ebrahim Ali Shelel", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222100914", sitNr: "6", name: "Omnia Elsayed Ragab Elkassas", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222100926", sitNr: "7", name: "Amr Mohamed Imran Mohamed Imran", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222100934", sitNr: "8", name: "Shahd Ahmed Tawfiq Khfaga", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222100953", sitNr: "9", name: "Mahmoud Khaled Abdelsalam Ebrahem", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222100955", sitNr: "10", name: "Aya Mohamed Soliman Mohamed Afify", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222100978", sitNr: "11", name: "Moustafa Hany Moustafa Salem", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222100982", sitNr: "12", name: "Mostafa Said Mahmoud Sayed", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222100987", sitNr: "13", name: "Ahmed Mahmoud Mohamed Mahmoud Elsamahy", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222100990", sitNr: "14", name: "Shereen Abdel Hamid Mohamed Saad Jamei", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222100998", sitNr: "15", name: "Shahd Mohamed Abdlmoghney Mohamed", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222101000", sitNr: "16", name: "Ehab Farag Eid Yousef", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222101014", sitNr: "17", name: "Mohamed Sherif Naeem Khalafallah", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222101020", sitNr: "18", name: "Ahmed Ali Khalaf Zawaky", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222101027", sitNr: "19", name: "Ahmed Magdy Eldsoky Khafagy", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "222101030", sitNr: "20", name: "Engy Elaraby Mohamed Ahmed Razik", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223100912", sitNr: "21", name: "Mohamed Salah Abdo Abdo Ramadan", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223100922", sitNr: "22", name: "Amr Moussa Mahmoud Abdallah Bayoumi", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223100927", sitNr: "23", name: "Abanob Amil Amil Wahba Zakhary", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223100930", sitNr: "24", name: "Abdelrahman Ali Ali Mabrouk Ali", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223100942", sitNr: "25", name: "Ahmed Abdel Nabi Mohamed Ibrahim Mohamed", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223100947", sitNr: "26", name: "Ahmed Gamal Abdel Dayem Abbas", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223100981", sitNr: "27", name: "Aya Attia Abdelhamed Attia Attia", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223100987", sitNr: "28", name: "Basant Hany Ibrahim Ramadan Mohamed", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101011", sitNr: "29", name: "Hamza Abdhamed Hamza Ahmed Ali", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101016", sitNr: "30", name: "Hazem Mohamed Eid Mahmoud Fayoud", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101051", sitNr: "31", name: "Menaaalla Ibrahim Muhammad Muhammad Bayoumi", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101065", sitNr: "32", name: "Mohamed Atef Atef Mohamed Elghanam", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101069", sitNr: "33", name: "Mohamed Emad Emad Mohamed Yuossf", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101071", sitNr: "34", name: "Mohamed Fathi Mohamed Fathi Halhul", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101075", sitNr: "35", name: "Mohamed Mahrous Morgan Mohamed Morgan", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101093", sitNr: "36", name: "Mustafa Ashraf Mustafa Al-Zayat", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101104", sitNr: "37", name: "Omar Ebrahem Ebrahem Samer Amer", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101118", sitNr: "38", name: "Rovan Ahmed Abu Zaid Ali", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101144", sitNr: "39", name: "Sherif Shabaan Shabaan Mohamed Ali", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101156", sitNr: "40", name: "Yousef Anwar Mahmud Ahmad Elwakel", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101176", sitNr: "41", name: "Amani Walid Hassan Abdel Hay", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101179", sitNr: "42", name: "Ali Muhammad Abdel Tawab Badawi", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101194", sitNr: "43", name: "Muhammad Ayman Abdel Salam Rady", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "223101199", sitNr: "44", name: "Mariam Soliman Mohamed Mossa Salem", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101053", sitNr: "45", name: "Hesham Hany Hegazy Osman", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101054", sitNr: "46", name: "Ebrahim Ahmad Ebrahim Ahmad", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101055", sitNr: "47", name: "Belal Ali Mohmed Mostafa Eladly", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101056", sitNr: "48", name: "Basant Mahmoud Aly Elbana", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101057", sitNr: "49", name: "Nader Elsayed Ali Gamal Eldeen", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101058", sitNr: "50", name: "El Sayed Mohamed Awad Abdelmaqsoud", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101059", sitNr: "51", name: "Ramadan Elsayed Ramadan Saad Mohammed", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101060", sitNr: "52", name: "Ola Ramadan Mohamed Bekhit", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101061", sitNr: "53", name: "Hajar Sobhy Ebrahem Elmesany", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101063", sitNr: "54", name: "Abdelrahman Khatab Shaban Khatab Dyab", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101065", sitNr: "55", name: "Yousef Ashraf Bayuwmi El Tayar", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101067", sitNr: "56", name: "Aya Ahmed Ragab Tawfiq", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101069", sitNr: "57", name: "Mohamed Gomaa Elsaid Abdulaziz Al-Jaljmouni", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101070", sitNr: "58", name: "Abdullah Essam Suleiman Haraz", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101072", sitNr: "59", name: "Asmaa Hassan Mohamed Elakad Mohamed Ali", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101077", sitNr: "60", name: "Hager Mohamed Ragab Khames", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101079", sitNr: "61", name: "Fatema Mohammed Abdel Rahman Yeusf", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101080", sitNr: "62", name: "Merna Esmael Mohamed Ebrahim Elkat", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101081", sitNr: "63", name: "Ganna Hassan Ahmed Ramadan", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101083", sitNr: "64", name: "Omar Mohammed Al-Sayed Mohammed Abu Al-Anin", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101085", sitNr: "65", name: "Omar Farahat Mohamed Khalifa", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101087", sitNr: "66", name: "Waad Saleh Nser Saleh", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101088", sitNr: "67", name: "Noorhan Khallaf Thabit Ali Khallaf", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101089", sitNr: "68", name: "Maryam Said Abdelsabour Mohamed Elsayed", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101090", sitNr: "69", name: "Fayza Mohamed Elsayed Mohamed Saad", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101095", sitNr: "70", name: "Shahd Waled Slama Zakaria", hall: "L1a", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+
+            // L1b (40 students)
+            { id: "224101096", sitNr: "71", name: "Yasmine Ramadan Hassan Nasr", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101097", sitNr: "72", name: "Fatma Mohamed Abdelfattah Kotb", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101098", sitNr: "73", name: "Hager Mahmoud Mohamed Mahmoud Ali", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101100", sitNr: "74", name: "Amera Meslhy Esmail Ali", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101101", sitNr: "75", name: "Habiba Shaaban Mohamed Abd El-Halim Allam", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101103", sitNr: "76", name: "Habiba Mohamed Mahmoud Mohamed Salem", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101104", sitNr: "77", name: "Hanaa Wagih Abdelwahab Zaki Shiekh", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101105", sitNr: "78", name: "Ahmad Essam Awad Muhammad Al Said", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101106", sitNr: "79", name: "Ahmed Shaaban Muhammad Ali Muhammad Issa", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101107", sitNr: "80", name: "Muhammad Rabie Muhammad Abdel Hamid Jaber", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101108", sitNr: "81", name: "Youssef Nashaat Abdullah Abdul Salam El-Saka", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101109", sitNr: "82", name: "Mostafa Nasser Younis Alzeftawi", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101110", sitNr: "83", name: "Fares Abdeltwab Kamal Elshshtawy", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101111", sitNr: "84", name: "Ahmed Hazem Elsaid Hamed Yousef", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101112", sitNr: "85", name: "Yousef Basem Abd Elkadir Elsayed Elnimr", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101113", sitNr: "86", name: "Karim Mahmoud Mohamed Saad Mohamed", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101114", sitNr: "87", name: "Youssif Ahmed Mohamed Fathallah Alazamy", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101115", sitNr: "88", name: "Alaa Adel El Sayed Shousha", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101117", sitNr: "89", name: "Haneen Mohammed Ali Hassan Ebrahem", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101119", sitNr: "90", name: "Ahmed Mahmoud Mohamed Saad Mohamed", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101120", sitNr: "91", name: "Sherif Ashraf Mohammed Elnakib", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101122", sitNr: "92", name: "Musad Ibrahim Musad Nasef", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101124", sitNr: "93", name: "Arwa Elsayed Mahmoud Abdel Shafy Sharaf", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101125", sitNr: "94", name: "Mohamed Abd Elfattah Elshahat Zaki Abd Elmageed", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101127", sitNr: "95", name: "Mazen Mohamed Haroun Mohamed", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101128", sitNr: "96", name: "Rawan Ahmed Kamal Ftouh Warda", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101129", sitNr: "97", name: "Malak Mohamed Alsayed Abo Alella", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101132", sitNr: "98", name: "Rehab Mohamed Mostafa Elsayed Lahloba", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101134", sitNr: "99", name: "Ahmed Mohamed Farid Mohamed Eid", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101135", sitNr: "100", name: "Maryam Abd Elaziz Mahrous Mohamed Elfiky", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101138", sitNr: "101", name: "Muhannad Ahmed Abdel Halim Suleiman Dunia", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101139", sitNr: "102", name: "Ahmed Ali El-Din Ibrahim Abdel-Wahab", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101141", sitNr: "103", name: "Alhassan Ali Hassan Ali Ibrahim", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101142", sitNr: "104", name: "Haidy Elsayd Mohamed Elsayd", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101143", sitNr: "105", name: "Tarek Alsaeed Mohamad Ali Abdullah", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101144", sitNr: "106", name: "Eman Mohamed Elsaied Abdallah", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101145", sitNr: "107", name: "Muhammad Al-Sayed Abdel-Wadud", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101146", sitNr: "108", name: "Mohamed Samy Lotfy Hassan Behery", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101147", sitNr: "109", name: "Samaa Ahmed Mahmoud Ahmed", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101148", sitNr: "110", name: "Fayza Fahmy Gamal Fahmy Hanafi", hall: "L1b", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+
+            // L2 (52 students)
+            { id: "224101149", sitNr: "111", name: "Aya Naser Saad Eldamaty", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101150", sitNr: "112", name: "Yasmeen Elmorshedy Mohamed Moustafa", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101154", sitNr: "113", name: "Mohamed Waled Hamdy Elsayed Hamed", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101157", sitNr: "114", name: "Basmala Mohamed Mohamed Alsayed Khattab", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101159", sitNr: "115", name: "Hana Hani Ayat Baghdadi Muhammad", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101160", sitNr: "116", name: "Menna Ahmed Elsaeed Ahmed Eltorgey", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101162", sitNr: "117", name: "Rahma Emad Eldeen Brakat Abdelfataah", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101163", sitNr: "118", name: "Hebaa Mohamed Hassan Mohamed Abderazak Sadaka", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101165", sitNr: "119", name: "Hager Ali Elmeraey Dawood", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101166", sitNr: "120", name: "Ahmed Hossam Abdelhamed Khalil", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101167", sitNr: "121", name: "Alaa Ali Abdel Aziz Abdel Aziz Sayed Al Ahl", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101168", sitNr: "122", name: "Esraa Ramadan Goda Hemada Abdel-Aziz", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101169", sitNr: "123", name: "Mahmoud Khaled Esmaeel Esmaeel Esaa", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101170", sitNr: "124", name: "Arwa Nasem Saleh Abdalghafar Basha Khald", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101171", sitNr: "125", name: "Omnia Saad Ibrahim Saad Ismail", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101172", sitNr: "126", name: "Ehab Ali Mohamed Ali Mousa", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101173", sitNr: "127", name: "Abeer Magdy Saber Mohamed", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101174", sitNr: "128", name: "Dina Ahmed Mahmoud Abdul Hamid Alsayed", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101175", sitNr: "129", name: "Ibraheem Hussen Hussen Mohamed Elmowafy", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101176", sitNr: "130", name: "Ziad Abdullah Kamel Mohamed Metwally", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101177", sitNr: "131", name: "Heba Esmaiel Abdullah Mohamed Elsayed", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101180", sitNr: "132", name: "Ismail Abdulnabee Ismai Abdulnabee Meklash", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101181", sitNr: "133", name: "Kamel Mohamed Kamel Hassen", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101184", sitNr: "134", name: "Ahmed Hamed Mousa Khader El-Shenawy", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101185", sitNr: "135", name: "Hasnaa Mohamed Ali Ali Alganyni", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101186", sitNr: "136", name: "Mohamed Yasser Hamed Aid", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101187", sitNr: "137", name: "Mohamed Hassan Shaban Shlokamy", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101188", sitNr: "138", name: "Mahmoud Abdo Alborai Hassa7Nien", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101189", sitNr: "139", name: "Basmala Hemida Sloma Hemida", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101191", sitNr: "140", name: "Nour Saad El Sayed Saad", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101192", sitNr: "141", name: "Rawan Rezq Mahmoud Ellebda", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101193", sitNr: "142", name: "Mohamed Mahmud Mohamed Elshenawy Abo Elesaad", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101196", sitNr: "143", name: "Salsabeel Tarek Ahmed Ali", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101197", sitNr: "144", name: "Youssef Yasser Hussein Naji Hegazy", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101199", sitNr: "145", name: "Esraa Ebrahim Salem Ebrahim Salem", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101201", sitNr: "146", name: "Abdullah Mossad Hamed Zaki Elazazy", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101202", sitNr: "147", name: "Mennatollah Mohamed Abdelattef Abas Mehrem", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101204", sitNr: "148", name: "Haneen Aly Mohamed Aly Mohamed", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101205", sitNr: "149", name: "Zeiad Abdalla Rabia Abdelhady Sherif", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101206", sitNr: "150", name: "Iyad Nasser Hamdey Ragab", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101209", sitNr: "151", name: "Ahmed Mohamed Ahmed Osman Mohamed", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101211", sitNr: "152", name: "Ahmed Nadi Abdalla Mohamed Elsayed", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101212", sitNr: "153", name: "Nada Othman Omar Mohamad", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101213", sitNr: "154", name: "Haneen Mohamed Abdelhady Mohamed Bakr", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101214", sitNr: "155", name: "Mariam Ali Mohamed Ahmed Ali", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101215", sitNr: "156", name: "Mohamed Abdelazez Hassan Khater", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101217", sitNr: "157", name: "Abrar Hatem Hussien Ebrahim Hussien", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101218", sitNr: "158", name: "Mahmoud Yasser Shaban Korany", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101219", sitNr: "159", name: "Mohamed Hany Salama Mohamed Hasan Salama", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101220", sitNr: "160", name: "Mostafa Rafek Ismail Ali Allam", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101221", sitNr: "161", name: "Malak Farag Gomaa Sakr", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101223", sitNr: "162", name: "Khadiga Ashraf Fathy Abdelkader", hall: "L2", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+
+            // L3 (54 students)
+            { id: "224101224", sitNr: "163", name: "Mohammed Saber Abdelhameed Elewah", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101227", sitNr: "164", name: "Zahraa Ibrahim Al-Sayed Ibrahim", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101230", sitNr: "165", name: "Nada Ahmed El-Moselhy Mohamed Ahmed", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101233", sitNr: "166", name: "Shorouk Montaser Sabry Abdelsemea Reyad", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101236", sitNr: "167", name: "Yasmine Adly Shrief Soliman", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101237", sitNr: "168", name: "Mohamed Sameh Gad Mohamed", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101238", sitNr: "169", name: "Ezzeldin Samir Salah Hafez Hasona", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101241", sitNr: "170", name: "Moataz Ahmed Ramadan Ibrahim Azaz", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101243", sitNr: "171", name: "Nada Elshenawi Hassan Kiwan", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101244", sitNr: "172", name: "Rania Samy Abdelfdel Hassan Soliman", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101245", sitNr: "173", name: "Sama Ibrahim Mohamed Abdallah Ibrahim", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101248", sitNr: "174", name: "Yussef Ahmed Moftah", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101251", sitNr: "175", name: "Rawan Ramy Mohamed Abdullah Almaghazi", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101252", sitNr: "176", name: "Menna Allh Mohammed Salah Ali Abo Omar", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101253", sitNr: "177", name: "Mai Mahmoud Ali Riad", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101256", sitNr: "178", name: "Mohamed Alaa Abd Elati Abo Elazm Basyouni", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101258", sitNr: "179", name: "Abdelrahman Mohamed Mohamed Elazab Elbaraday", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101259", sitNr: "180", name: "Fatma Ibrahim Mohamed Abdelghafar", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101260", sitNr: "181", name: "Ahmed Hany Ahmed Abdelhamed", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101261", sitNr: "182", name: "Abd Elbaset Ahmed Elkozamy Elsheshtawy Mohamed", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101262", sitNr: "183", name: "Mohamed Gawdat Ali Telb Elgebaly", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101264", sitNr: "184", name: "Farha Mahmoud Hamed Shrife", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101265", sitNr: "185", name: "Malak Mohamed Ali El Nobi", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101267", sitNr: "186", name: "Haneen Mahmoud Salah Mabrouk", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101269", sitNr: "187", name: "Eman Ayman Rezk Abdelhamid Rezk", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101271", sitNr: "188", name: "Mohamed Elseed Esmail Ahmed Ahmed", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101273", sitNr: "189", name: "Maryam Emad Fathy Elsayed", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101274", sitNr: "190", name: "Abdelrhman Said Soliman Khater", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101275", sitNr: "191", name: "Abdulrahman Juma Salem Abdulhadi", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101276", sitNr: "192", name: "Alaa Gomaa Mohammed Al Safi Nasr", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101279", sitNr: "193", name: "Rahma Hossam Mohamed Ahmed Akool", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101280", sitNr: "194", name: "Basmala Mohamed Elmetwaly Abdelrazik Awad", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101283", sitNr: "195", name: "Abdul Rahman Musad Mahmoud Tayel", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101284", sitNr: "196", name: "Mena Mohammad El Said El Gammal", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101286", sitNr: "197", name: "Hamada Saeed Mahdi Abd Elmaboud", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101287", sitNr: "198", name: "Mareim Mohamed Mohamed Elgareib", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101288", sitNr: "199", name: "Habiba Nabil Mohamed Ibrahim Matwaly Hair", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101289", sitNr: "200", name: "Fatima Gamal Bassiouni Ibrahim Ismail", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101290", sitNr: "201", name: "Ahmed Saleh Mohammed Ali", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101291", sitNr: "202", name: "Malek Ahmed Ahmed Abdelkhalek Ahmed", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101292", sitNr: "203", name: "Youssef Adel Salem Abd Maqsoud", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101293", sitNr: "204", name: "Aml Mahmoud Mohamed Ibrahem Rizk", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101294", sitNr: "205", name: "Sara Shaban Abdelaziz Abdelazim", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101295", sitNr: "206", name: "Menna Ibrahem Mohamed Ali Esaa", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101298", sitNr: "207", name: "Shams Hashem Saadawi Abdelghani Abdel Maqsoud", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101299", sitNr: "208", name: "Mohamed Mostafa Mohamed Mostafa Elfeshawy", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101302", sitNr: "209", name: "Ahmed Reda Mohamed Gooda", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101304", sitNr: "210", name: "Mohamed Islam Al-Shahat Sayed Gaballah Shoman", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101305", sitNr: "211", name: "Anas Mahmoud Hasan Hasen", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101306", sitNr: "212", name: "Ghada Rajab Radwan Ahmed Radwan", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101308", sitNr: "213", name: "Mohamed Mahmoud Mohamed Mohamed Youssef Zaiter", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101310", sitNr: "214", name: "Ahmed Shaker Sabry Abdel Rahman Abdel Mawla", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101312", sitNr: "215", name: "Moaz Mostafa Shaaban Elgamry", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101315", sitNr: "216", name: "Ahmed Hamed Mohamed Hamed", hall: "L3", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+
+            // L4 (92 students)
+            { id: "224101316", sitNr: "217", name: "Aliaa Farahat Elsaid Elsaid Elged", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101319", sitNr: "218", name: "Ahamed Shahat Abdelsalam Mohamed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101320", sitNr: "219", name: "Mehraeil Azez Amen", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101321", sitNr: "220", name: "Habiba Maher Mohamed Elmahdy", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101322", sitNr: "221", name: "Malak Amr Abdelnaby Srour", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101323", sitNr: "222", name: "Ziad Karim Hussein Abdel Aziz Bayouda", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101328", sitNr: "223", name: "Mohamed Alsaeed Anwer Mohamed Soudan", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101329", sitNr: "224", name: "Ahmed Salah Atries Mohamed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101333", sitNr: "225", name: "Amany Mansour Said Zahran", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101334", sitNr: "226", name: "Hanen Mohamed Elsaid Badwy Elarga", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101335", sitNr: "227", name: "Alyaa Anwar Ali Ibrahim", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101336", sitNr: "228", name: "Yahia Mohammed Yahia Ali", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101337", sitNr: "229", name: "Maram Mahmoud Mahmoud Elsherbiny", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101339", sitNr: "230", name: "Eman Saeid Elsaid Ahmed Hablas", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101340", sitNr: "231", name: "Abd Elrhman Mohamed Salem Mohamed Salem", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101342", sitNr: "232", name: "Anwar Abdeldayem Hamed Abdeldayem Shaalan", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101343", sitNr: "233", name: "Mohamed Samir Mohamed Ebrahim Abuziad", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101346", sitNr: "234", name: "Yaser Mohamed El Sayed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101347", sitNr: "235", name: "Ahmed Khamis Abdul Latif Abbas", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101348", sitNr: "236", name: "Hadeer Shiham Elsied Abofarw", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101350", sitNr: "237", name: "Mohamed Mahmoud Iberaim Elmasery", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101356", sitNr: "238", name: "Abdullah Mustafa Hassan Salam", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101359", sitNr: "239", name: "Abdalla Ayman Elsaid Eldeep", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101363", sitNr: "240", name: "Mahmoud Mohammed Abdulaziz Shaban", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101366", sitNr: "241", name: "Fatma Hamdi Mohamed Ibrahem Elmezayen", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101367", sitNr: "242", name: "Hasan Mohamed Ali Abdella", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101368", sitNr: "243", name: "Hisham Amir Attia Negm Ibrahim", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101369", sitNr: "244", name: "Heba Masoud Mahmoud Abdulrahman Abdulsalam", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101372", sitNr: "245", name: "Ibrahim Musa Abdel Sattar Ibrahim", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101373", sitNr: "246", name: "Saeed Abdelhamid Saeed Eid Alkady", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101374", sitNr: "247", name: "Yomna Elsayed Ahmed Assaf", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101375", sitNr: "248", name: "Abdelrhman Nasser Ali Abdelaziz", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101376", sitNr: "249", name: "Diab Talal Selem Suliman", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101377", sitNr: "250", name: "Reem Abd Alrahman", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101382", sitNr: "251", name: "Asmaa Adli Soliman Mostafa", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101383", sitNr: "252", name: "Tasneem Arafat Atiya Hassan", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101385", sitNr: "253", name: "Abd Elrahman Helal Ebrahim Abd Elghany", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101386", sitNr: "254", name: "Dina Mohamed Salah Ahmed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101387", sitNr: "255", name: "Mohamed Wageeh Abdelmenem Ghaly", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101390", sitNr: "256", name: "Zaynab Ashraf Mohamed Ahmed Abo Elsayed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101395", sitNr: "257", name: "Mahmoud Shawky Abdelmeniem Khalil Barakat", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101397", sitNr: "258", name: "Hussein Atiya Rajab Hussein Al-Atar", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101399", sitNr: "259", name: "Abdelnasser Ramadan Kamel Ibrahim", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101401", sitNr: "260", name: "Aliaa Attia Mohamed Hamad Zayed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101402", sitNr: "261", name: "Mustafa Muhammad Hussein Muhammad Nasser", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101403", sitNr: "262", name: "Basmala Saber Mohamed Mohamady", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101404", sitNr: "263", name: "Mariam Mohamed Saed Sleim Hassan", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101406", sitNr: "264", name: "Ayat Ali Kamal Eldawkhly", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101407", sitNr: "265", name: "Mariem Abdelghany Ahmed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101409", sitNr: "266", name: "Shymaa Ayman Aboelmaged Mbark", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101410", sitNr: "267", name: "Eslam Ahmed Mostafa Mohamed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101412", sitNr: "268", name: "Ahmed Mohamed Zakaria Kamel", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101413", sitNr: "269", name: "Abdelrahman Tharwat Abdelrahman Mohamed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101414", sitNr: "270", name: "Abdelrahman Mostafa Ibrahim Elnahriry", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101415", sitNr: "271", name: "Samar Ibrahim Alsayed Ibrahim Awad", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101418", sitNr: "272", name: "Abdullah Ahmed Shehata", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101421", sitNr: "273", name: "Mariam Hamza Abdelsalam Mansour", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101423", sitNr: "274", name: "Ibrahim Mohamed Ibrahim Abusalama", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101424", sitNr: "275", name: "Abanob Wageh Zaki Azer Awadalla", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101425", sitNr: "276", name: "Mohammed Reda Shawky Othman", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101426", sitNr: "277", name: "Khalid Ahmed Mahmoud", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101428", sitNr: "278", name: "Gana Ahmed Elmetwilly Ebrahem", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101429", sitNr: "279", name: "Alaa Ebrahim Saad Mostafa Elgendy", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101433", sitNr: "280", name: "Ali Abdelsalam Ali Eldawakhly", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101436", sitNr: "281", name: "Mohamed Elsayed Moustafa El Sayed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101437", sitNr: "282", name: "Youssef Raaed Mahmoued Ahmed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101440", sitNr: "283", name: "Esraa Mohamed Elsayed Abdelrazek", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101441", sitNr: "284", name: "Tasneem Mohamed Ibrahim Ahmed Elmzain", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101442", sitNr: "285", name: "Mohamed Elsaaed Mohmoud Elhamaki", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101443", sitNr: "286", name: "Sally Ibrahim Mohamed Zayed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101444", sitNr: "287", name: "Zeyad Muhammed Basuoni Ali Basuoni Abo Yosif", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101445", sitNr: "288", name: "Omar Abd El-Hady El-Sayed El- Azab El- Zayaat", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101446", sitNr: "289", name: "Asmaa Ahmed Talal Alsayed Atia Bakr", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101447", sitNr: "290", name: "Abdulrahman Abdullah Shaaban Saad Abdo", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101448", sitNr: "291", name: "Nesma Ashraf Saiedahmed Kotb", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101450", sitNr: "292", name: "Ahmed Alas Mohamed Elsayed El Seady", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101451", sitNr: "293", name: "Mariam Hesham Elsayed Abdellateef Ibrahim", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101452", sitNr: "294", name: "Zeid Fayz Edres Abdelrahman Edres", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101453", sitNr: "295", name: "Abdelrhman Mohamed Bsiony Abdo", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101454", sitNr: "296", name: "Hamza Hesham Abdelaty Abdelhalem Mohamed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101455", sitNr: "297", name: "Bsmala Sameer Said", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101457", sitNr: "298", name: "Ahmed Lhab Farid Mohamed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101459", sitNr: "299", name: "Shady Mohamed Mahrous Sarhan", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101461", sitNr: "300", name: "Mohamed Abdul Halim Abboud Shalaby", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101462", sitNr: "301", name: "Ahmed Ragab Abdelrazik Elmetwaly Ragab", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101466", sitNr: "302", name: "Mai Ali Helal Ali Elzek", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101467", sitNr: "303", name: "Ahlam Abdel Fattah Abdel Aleem Hassan Hassan", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101471", sitNr: "304", name: "Ahmed Saeed Mohamed Issa", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101472", sitNr: "305", name: "Mohamed Khamis El Sayed Mohamed", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101473", sitNr: "306", name: "Abd El Rahman Waleed Mohamed Abd El Shafy Abo Zaid Ragab", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101477", sitNr: "307", name: "Sief Haythim Sobhy Elsayed Salem", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101479", sitNr: "308", name: "Nourhan Samy Shaban Abdelaziz Kasim", hall: "L4", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+
+            // TUR_I102 (5 students)
+            { id: "224101480", sitNr: "409", name: "Nourhan Mohamed Said", hall: "TUR_I102", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101482", sitNr: "410", name: "Arwa Gamah Abd Elqader Elzayat", hall: "TUR_I102", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101483", sitNr: "411", name: "Momen Mohamed Osman Metwaly Farag", hall: "TUR_I102", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101485", sitNr: "412", name: "Aya Mahmoud Lotfi Mahmoud Ibrahim", hall: "TUR_I102", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" },
+            { id: "224101486", sitNr: "413", name: "Kareem Ahmed Mohamed Abdelrahman", hall: "TUR_I102", start: "04:15 PM", end: "05:45 PM", date: "2025-12-31", course: "MGT121" }
+        ];
+
+        const totalStudents = studentsData.length;
+
+        // --- DOM Elements ---
+        const searchInput = document.getElementById('searchInput');
+        const resultContainer = document.getElementById('resultContainer');
+        const totalStats = document.getElementById('totalStats');
+        const countdownEl = document.getElementById('countdown');
+
+        // --- Initialization ---
+        totalStats.textContent = totalStudents;
+        updateCountdown();
+
+        // --- Countdown Logic ---
+        function updateCountdown() {
+            const examDate = new Date('2025-12-31T00:00:00'); // Exam date in Egypt (UTC+2/+3)
+            const now = new Date();
+            const diffTime = examDate - now;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            countdownEl.style.color = "black"; // Default
+            
+            if (diffDays > 3) {
+                countdownEl.style.backgroundColor = "#d4edda";
+                countdownEl.style.borderColor = "#c3e6cb";
+                countdownEl.style.color = "#155724";
+                countdownEl.textContent = `متبقي على الامتحان ${diffDays} يوم`;
+            } else if (diffDays > 0) {
+                countdownEl.style.backgroundColor = "#f8d7da";
+                countdownEl.style.borderColor = "#f5c6cb";
+                countdownEl.style.color = "#721c24";
+                countdownEl.textContent = `متبقي على الامتحان ${diffDays} يوم`;
+            } else if (diffDays === 0) {
+                countdownEl.style.backgroundColor = "#fff3cd";
+                countdownEl.style.borderColor = "#ffeeba";
+                countdownEl.style.color = "#856404";
+                countdownEl.textContent = "اليوم";
+            } else {
+                countdownEl.style.backgroundColor = "#e2e3e5";
+                countdownEl.style.borderColor = "#d6d8db";
+                countdownEl.style.color = "#383d41";
+                countdownEl.textContent = "انتهى";
+            }
+        }
+
+        // --- Search Logic ---
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.trim();
+            const resultGrid = document.getElementById('resultContainer');
+
+            if (query.length === 0) {
+                resultGrid.style.display = 'none';
+                return;
+            }
+
+            // ID (Exact) OR Name (3+ chars substring)
+            const matches = studentsData.filter(student => {
+                const isIdMatch = student.id === query;
+                const isNameMatch = query.length >= 3 && student.name.toLowerCase().includes(query.toLowerCase());
+                return isIdMatch || isNameMatch;
+            });
+
+            if (matches.length > 0) {
+                displayResult(matches[0]);
+            } else {
+                resultGrid.style.display = 'none';
+            }
+        });
+
+        function displayResult(student) {
+            resultContainer.style.display = 'grid';
+            
+            document.getElementById('resName').textContent = student.name;
+            document.getElementById('resId').textContent = student.id;
+            document.getElementById('resSit').textContent = student.sitNr;
+            document.getElementById('resHall').textContent = student.hall;
+            document.getElementById('resStart').textContent = student.start;
+            document.getElementById('resEnd').textContent = student.end;
+            
+            // Calculate Duration
+            const start = parseTime(student.start);
+            const end = parseTime(student.end);
+            const diff = end - start;
+            const hours = Math.floor(diff / 60);
+            const minutes = diff % 60;
+            document.getElementById('resDuration').textContent = `${hours} س و ${minutes} د`;
+        }
+
+        function parseTime(timeStr) {
+            const [time, modifier] = timeStr.split(' ');
+            let [hours, minutes] = time.split(':').map(Number);
+            if (modifier === 'PM' && hours !== 12) hours += 12;
+            if (modifier === 'AM' && hours === 12) hours = 0;
+            return hours * 60 + minutes;
+        }
+    </script>
+</body>
+</html>
